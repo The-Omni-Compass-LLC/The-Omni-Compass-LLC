@@ -40,7 +40,7 @@
   const r=rec(); const keys=Object.keys(r.played).sort((x,y)=>r.played[y]-r.played[x]).slice(0,300); const played={}; keys.forEach(k=>{ played[k]=r.played[k]; });
   const bk=Object.keys(r.best).sort((x,y)=>r.best[y]-r.best[x]).slice(0,200); const best={}; bk.forEach(k=>{ best[k]=r.best[k]; });
   busy=true; lastW=Date.now(); dirty=false; KACCT.savePlay({games:{played,best,last:r.last,at:Date.now()}}).finally(()=>{ busy=false; }); }
- setInterval(()=>flush(false),4000);
+ setTimeout(()=>{ if(window.KGOV) KGOV.every(4000,()=>flush(false)); else setInterval(()=>flush(false),4000); },3000); /* v270: paced by the Omni-Compass governor */
  /* the account's bests come down to this browser, so a game's own best line shows the larger */
  function pullBest(){ const A=accRec(); Object.keys(A.best).forEach(k=>{ if((+A.best[k]||0)>bestLocal(k)) putLS('kanin-best-'+k,+A.best[k]); }); }
  addEventListener('kanin-acct',()=>{ pullBest(); const B=allBestLocal(), A=accRec(); if(Object.keys(B).some(k=>B[k]>(+A.best[k]||0))) dirty=true; paint(); });

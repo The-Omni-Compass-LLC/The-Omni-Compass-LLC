@@ -45,7 +45,7 @@
     if(JSON.stringify(doc).length>240000){ continue; }
     try{ await cref(it.key).set(doc); cloudDocs[id]=doc; n++; }catch(e){ if(e&&e.code==='invalid_argument'&&!n){ cloud='view'; break; } if(e&&e.code==='quota_exceeded'){ if(!quiet) say('Your account drawer is full: delete some old work to keep saving there.'); break; } } }
   }catch(_){ } syncing=false; if(n&&!quiet) say('☁ '+n+' item'+(n===1?'':'s')+' saved to your account.'); paint(); return n; }
- setInterval(()=>sync(true),30000);
+ setTimeout(()=>{ if(window.KGOV) KGOV.every(30000,()=>sync(true)); else setInterval(()=>sync(true),30000); },9000); /* v270: paced by the Omni-Compass governor */
  try{ KLIB.on(()=>{ clearTimeout(sync.t); sync.t=setTimeout(()=>sync(true),3000); if(isOpen()) paint(); }); }catch(_){ }
  /* ---------- the panel ---------- */
  const css=document.createElement('style'); css.textContent=`
@@ -79,7 +79,8 @@
  function whereHTML(){ const c=cloud==='on'?'<b>☁ Saving to your account is ON.</b> Everything here is also kept in your own private drawer of the app (nobody else can read it, the app’s owner included) and opens on any device you sign in from. It is checked every 30 seconds and whenever you save something new.'
    :cloud==='view'?'<b>📱 Saved on this device.</b> Your Claude access lets you use and view the app but not save to it, so your work stays inside this browser. Use ⬇ Download to keep a real copy, or 🌐 Send it to your Omni-Galaxy website account.'
    :cloud==='checking'?'<b>Checking where your work can be saved…</b>':'<b>📱 Saved on this device.</b> Open the app signed in to Claude to also keep your work on your account. Use ⬇ Download to keep a real copy, or 🌐 Send it to your Omni-Galaxy website account.';
-  return '<div class="mwWhere">'+c+' <span class="mwNote">Clearing this browser or using a private window removes what is only on this device.</span></div>'; }
+  let gv=''; try{ if(window.KGOV&&cloud==='on'){ const p=KGOV.pace(); gv='<br><span class="mwNote">🧭 Omni-Compass governor: device '+KGOV.state()+' · checking about every '+Math.round(30*p)+' s.</span>'; } }catch(_){ }
+  return '<div class="mwWhere">'+c+' <span class="mwNote">Clearing this browser or using a private window removes what is only on this device.</span>'+gv+'</div>'; }
  function paint(){ const d=$('kMyWork'); if(!d||d.hidden) return; const counts={}; ITEMS.forEach(x=>{ counts[x.kind]=(counts[x.kind]||0)+1; });
   d.innerHTML='<div class="mwIn"><div class="mwTop"><h2>📂 My Work</h2><div class="mwRow">'+(cloud==='on'?'<button type="button" data-mw="sync" data-noul>☁ Save all to my account now</button>':'')+'<button type="button" data-mw="x" data-noul>✕ Close</button></div></div>'+whereHTML()+
    '<div class="mwRow" role="tablist"><button type="button" data-mw="f" data-v="all" class="'+(filter==='all'?'on':'')+'" data-noul>🌐 All '+ITEMS.length+'</button>'+Object.keys(KINDS).map(k=>'<button type="button" data-mw="f" data-v="'+k+'" class="'+(filter===k?'on':'')+'" data-noul>'+KINDS[k][0]+' '+KINDS[k][1]+' '+(counts[k]||0)+'</button>').join('')+'</div>'+
