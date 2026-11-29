@@ -1,0 +1,28 @@
+const {chromium}=require('playwright');
+(async()=>{ const b=await chromium.launch(); const out=[];
+ const c=await b.newContext({viewport:{width:1280,height:800}}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8771/pub6/ptest_age.html'); await p.waitForTimeout(2500);
+ out.push(['dice on gate',await p.evaluate(()=>document.querySelectorAll('#kAge .dieBtn').length)]);
+ await p.evaluate(()=>localStorage.setItem('omni-age18',JSON.stringify({ok:1,t:Date.now()}))); await p.goto('http://localhost:8771/pub6/ptest.html'); await p.waitForTimeout(4000);
+ await p.evaluate(()=>GAMES.start('pro_prism')); await p.waitForTimeout(1500);
+ out.push(['picker bar',await p.evaluate(()=>{ const g=document.getElementById('gsPick'); return {pick:!!(g&&!g.hidden), bar:(document.getElementById('kPlayAsP')||{}).textContent}; })]);
+ await p.screenshot({path:'shot_pick.png'});
+ await p.evaluate(()=>KGSIMPLE.show()); await p.waitForTimeout(500); out.push(['after repaint',await p.evaluate(()=>!!document.getElementById('kPlayWrapP'))]);
+ await p.evaluate(()=>KGSIMPLE.hide()); await p.waitForTimeout(300);
+ out.push(['guest bar',await p.evaluate(()=>({bar:(document.getElementById('kPlayAs')||{}).textContent,played:localStorage.getItem('kanin-play')}))]);
+ await p.evaluate(()=>GAMES.start('pro_maze')); await p.waitForTimeout(800); await p.evaluate(()=>GAMES.start('pro_prism')); await p.waitForTimeout(800); await p.evaluate(()=>{ try{ KGSIMPLE.hide(); }catch(_){ } });
+ await p.evaluate(()=>{ try{ KGSIMPLE.hide(); }catch(_){ } }); await p.click('#kPlayAs [data-pl="mine"]'); await p.waitForTimeout(300);
+ out.push(['my games',await p.evaluate(()=>document.querySelector('#kPlayWrap .kPlayMine').textContent)]);
+ // a signed-in account: the bar says who is playing, the account's best comes down, the record and the 18+ confirmation go up
+ await p.evaluate(()=>{ localStorage.setItem('kanin-best-pro_maze','4321'); window.__saves=[]; window.KACCT={signedIn:true,state:'have',uid:'u1',account:{handle:'tester',av:'😀',play:{games:{best:{pro_prism:999},played:{pro_city:3}}}},open(){},savePlay(pt){ __saves.push(JSON.parse(JSON.stringify(pt))); this.account.play=Object.assign({},this.account.play,pt); return Promise.resolve(true); },postText(t){ window.__post=t; return Promise.resolve(true); }}; dispatchEvent(new CustomEvent('kanin-acct',{detail:'have'})); });
+ await p.waitForTimeout(9000);
+ out.push(['signed bar',await p.evaluate(()=>document.getElementById('kPlayAs').textContent)]);
+ out.push(['best down',await p.evaluate(()=>localStorage.getItem('kanin-best-pro_prism'))]);
+ out.push(['saves',await p.evaluate(()=>JSON.stringify(__saves))]);
+ await p.evaluate(()=>{ try{ KGSIMPLE.hide(); }catch(_){ } }); await p.click('#kPlayAs [data-pl="post"]'); await p.waitForTimeout(500);
+ out.push(['post',await p.evaluate(()=>window.__post)]);
+ await p.evaluate(()=>{ const m=document.querySelector('#kPlayWrap .kPlayMine'); m.hidden=true; }); await p.click('#kPlayAs [data-pl="mine"]'); await p.waitForTimeout(300);
+ out.push(['mine signed',await p.evaluate(()=>document.querySelector('#kPlayWrap .kPlayMine').textContent)]);
+ await p.screenshot({path:'shot_play.png'});
+ out.push(['errs',errs.slice(0,5).join(' | ')]);
+ out.forEach(x=>console.log(x.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' · '))); await b.close(); })();
