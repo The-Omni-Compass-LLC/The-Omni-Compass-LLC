@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-OmniCompass-Evaluation-1.0
 # Copyright (c) 2026 Dubra Software Inc. / The Omni-Compass LLC. All rights reserved.
 # Evaluation and Simulation use only; any commercialization, monetization or other use requires a signed, paid
-# Omni-Compass Enterprise License. See LICENSE, NOTICE and DISCLOSURES.md.
+# Omni-Compass Enterprise License or, for a pilot, a signed, paid pilot agreement. See LICENSE, NOTICE and DISCLOSURES.md.
 # All patents, copyrights and trademarks filed in the USA. www.omni-compass.com
 """Every word a reader meets reads by the one key: run by verify.py on every release, so a push that leaves a published
 word out of line fails (the founder's order of 6 November: "go through the top to bottom and confirm every ... file and
@@ -48,7 +48,8 @@ KEEP_WORDS_OF_THEIR_DAY = (re.compile(r"^docs/history/"), re.compile(r"_20\d\d-?
                            re.compile(r"(^|/)CHANGELOG\.md$"), re.compile(r"PREREGISTRATION"), re.compile(r"^results/[^/]+/"),
                            re.compile(r"^(CLAUDE|AGENTS|GEMINI)\.md$"), re.compile(r"^docs/WEBSITE_CLAIMS\.md$"),
                            re.compile(r"^\.github/"), re.compile(r"^docs/omni_v5/"), re.compile(r"^docs/handoff/"),
-                           re.compile(r"CONSENSUS_AUDIT"), re.compile(r"^docs/DEVIATIONS\.md$"))
+                           re.compile(r"CONSENSUS_AUDIT"), re.compile(r"^docs/DEVIATIONS\.md$"),
+                           re.compile(r"^docs/map/"))   # the map quotes every file's own name and title as the file has it
 
 WORD = r"(?:GAIN|LOSS|STEADY|power given)"
 NUM = r"[+\-−]\d+(?:\.\d+)?\s?%"
