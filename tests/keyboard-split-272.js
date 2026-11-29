@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');
+(async()=>{ const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}); const c=await b.newContext({viewport:{width:1366,height:820}});
+ await c.addInitScript(()=>{ window.__starts=0; const wrap=P=>{ const o=P.prototype.start; P.prototype.start=function(){ window.__starts++; return o.apply(this,arguments); }; }; try{ wrap(AudioBufferSourceNode); wrap(OscillatorNode); }catch(_){ } });
+ const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message.slice(0,140)));
+ await p.goto('http://localhost:8771/pub6/ptest.html'); await p.waitForTimeout(5000);
+ await p.evaluate(()=>{ try{ sessionStorage.setItem('kanin-agree-s','1'); }catch(_){ } document.body.classList.remove('gated'); try{ KACCT.close(); }catch(_){ } });
+ await p.mouse.click(600,400); await p.waitForTimeout(300);
+ const press=async(k,label)=>{ const s0=await p.evaluate(()=>window.__starts); await p.keyboard.down(k); await p.waitForTimeout(120); await p.keyboard.up(k); await p.waitForTimeout(250); const s1=await p.evaluate(()=>window.__starts); return label+':'+(s1-s0); };
+ const scene=async(name)=>{ const r=[]; for(const [k,l] of [['1','pad1'],['q','pad5'],['a','pad9'],['z','pad13'],['y','pianoY'],['u','pianoU'],['7','black7'],['p','pianoP']]) r.push(await press(k,l)); const st=await p.evaluate(()=>({owner:(window.KKEYROUTE&&KKEYROUTE.owner)||'', wins:[...document.querySelectorAll('.kFloat,.kWin,[id^="kWin"]')].filter(x=>!x.hidden&&x.getClientRects().length).map(x=>x.id).join(',')})); console.log(name,'·',r.join(' '),'·',JSON.stringify(st)); };
+ await p.evaluate(()=>PADSTUDIO.open()); await p.waitForTimeout(1500); await p.mouse.click(700,500); await p.waitForTimeout(200);
+ await scene('studio (factory, no panels)');
+ await scene('studio second pass');
+ await p.evaluate(()=>{ try{ KWIN.open('pads'); KWIN.open('keys'); }catch(e){ console.log('kwin err',e.message); } }); await p.waitForTimeout(800);
+ await scene('studio with DUBY Pad + Keys open');
+ const s0=await p.evaluate(()=>window.__starts); await p.keyboard.press('j'); await p.waitForTimeout(900); const playing=await p.evaluate(()=>typeof PADSTUDIO.playing==='function'?PADSTUDIO.playing():PADSTUDIO.playing); await p.keyboard.press('k'); await p.waitForTimeout(300);
+ console.log('J play →',playing,' K stop →',await p.evaluate(()=>typeof PADSTUDIO.playing==='function'?PADSTUDIO.playing():PADSTUDIO.playing));
+ await p.screenshot({path:'shot_studio_keys.png'});
+ console.log('errs',errs.slice(0,4).join(' | ')); await b.close(); })();

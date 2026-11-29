@@ -1,7 +1,8 @@
 /* 🔞 v267 AGE SHIELD (runs first): a person who has not confirmed 18+ on this browser sees an opaque cover at once, before anything else
    draws, and keys pressed outside it go nowhere. The age check itself (kage.js) builds inside the cover; if it has not loaded after
    nine seconds, a plain yes / no check stands in so nobody is locked out. */
-(function(){ var K='omni-age18', st=null; try{ st=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){ st=null; }
+(function(){ /* v272: every key press is announced first (kanin-key), so on-screen key maps can light the key the person pressed */ try{ ['keydown','keyup'].forEach(function(t,i){ window.addEventListener(t,function(e){ try{ dispatchEvent(new CustomEvent('kanin-key',{detail:{k:e.key,d:i===0}})); }catch(_){} },true); }); }catch(_){}
+ var K='omni-age18', st=null; try{ st=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){ st=null; }
  window.KAGE0={need:!(st&&st.ok),st:st}; if(st&&st.ok) return;
  var cv=document.createElement('div'); cv.id='kAge'; cv.setAttribute('role','dialog'); cv.setAttribute('aria-modal','true'); cv.setAttribute('aria-label','Age check: adults 18 and older');
  cv.style.cssText='position:fixed;inset:0;z-index:2147483000;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#2a1760 0%,#0b0b2a 55%,#03040f 100%);color:#f3f1ff;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif';
