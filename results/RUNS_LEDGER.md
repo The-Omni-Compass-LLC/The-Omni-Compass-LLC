@@ -10,12 +10,12 @@ One base seed, 500 runs. Run k draws its seed from the jump generator, seed_k = 
 
 ## Where it stands
 
-- **249 sets of the engine's runs** (124,500 runs, 2026-10-20 to 2026-11-29) and **255 sets of the core's Monte Carlo** (14 of them a reader's own system).
-- **The receipts' own digest**: recomputed here from each record's 500 receipts, with every seed recomputed from its base by the jump generator and every rung of its ladder: 249 of 249 engine sets pass.
-- **The C++ harness** wrote its digest into 246 of the 249 engine sets and 254 of the 255 core sets; in every one it is the Python's (a set made before the harness existed carries none).
-- **The page's own digest** stands in the record of 64 engine sets and 77 core sets. On GitHub the page's own code has run every run of every set since 21 October (`engine-runs.yml`) and the run fails if it differs, but the record kept only the Python's and the C++ harness's digests until `tools/engine_runs.py --verify --all` began writing the page's beside them, rung by rung; for the sets made before that, the page's digest is the one the re-proof below computed.
-- **The run on GitHub**: 248 of the 249 engine sets name the run that made them, its commit and its address (99 on `main`, 149 on `claude/interactive-animated-charts-icvnsw`; 1 made before the runs were linked to GitHub); no base, digest or run stands twice.
-- **By engine** (each set keeps the engine it ran on): omni-v27 36, omni-v26 45, omni-v25 41, omni-v24 13, omni-v23 35, omni-v22 20, omni-v21 17, omni-v20 6, omni-v19 7, omni-v18 8, omni-v17 4, omni-v16 2, omni-v15 1, omni-v14 2, omni-v13 11, omni-v12 1.
+- **250 sets of the engine's runs** (125,000 runs, 2026-10-20 to 2026-11-30) and **256 sets of the core's Monte Carlo** (14 of them a reader's own system).
+- **The receipts' own digest**: recomputed here from each record's 500 receipts, with every seed recomputed from its base by the jump generator and every rung of its ladder: 250 of 250 engine sets pass.
+- **The C++ harness** wrote its digest into 247 of the 250 engine sets and 255 of the 256 core sets; in every one it is the Python's (a set made before the harness existed carries none).
+- **The page's own digest** stands in the record of 65 engine sets and 78 core sets. On GitHub the page's own code has run every run of every set since 21 October (`engine-runs.yml`) and the run fails if it differs, but the record kept only the Python's and the C++ harness's digests until `tools/engine_runs.py --verify --all` began writing the page's beside them, rung by rung; for the sets made before that, the page's digest is the one the re-proof below computed.
+- **The run on GitHub**: 249 of the 250 engine sets name the run that made them, its commit and its address (100 on `main`, 149 on `claude/interactive-animated-charts-icvnsw`; 1 made before the runs were linked to GitHub); no base, digest or run stands twice.
+- **By engine** (each set keeps the engine it ran on): omni-v27 37, omni-v26 45, omni-v25 41, omni-v24 13, omni-v23 35, omni-v22 20, omni-v21 17, omni-v20 6, omni-v19 7, omni-v18 8, omni-v17 4, omni-v16 2, omni-v15 1, omni-v14 2, omni-v13 11, omni-v12 1.
 
 ## Run again on another machine
 
@@ -44,6 +44,7 @@ Read from GitHub's own list of the `engine-runs` workflow's runs and from each r
 
 | Base | Written (UTC) | Engine | The Python's digest | The C++ harness's | The page's, in the record | The ladder | Run on GitHub | Run again: the same digest |
 |---:|---|---|---|---|---|---|---|---|
+| 3467287551 | 2026-11-30 12:17 | omni-v27 | `858fb50e943e…` | the same | the same | 1/10/100/500, C++, page | [46416960511](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46416960511) `dcdd4a94` main | not yet run again |
 | 3305112017 | 2026-11-29 10:58 | omni-v27 | `309857624a74…` | the same | the same | 1/10/100/500, C++, page | [46254784977](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46254784977) `a8938613` main | not yet run again |
 | 3248543571 | 2026-11-28 22:46 | omni-v27 | `457c4e0c80ae…` | the same | the same | 1/10/100/500, C++, page | [46198216531](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46198216531) `5526d3ef` main | not yet run again |
 | 3247772935 | 2026-11-28 22:36 | omni-v27 | `5d21139a474a…` | the same | the same | 1/10/100/500, C++, page | [46197445895](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46197445895) `ecbe8cb5` claude/interactive-animated-charts-icvnsw | not yet run again |
@@ -298,6 +299,7 @@ Read from GitHub's own list of the `engine-runs` workflow's runs and from each r
 
 | Base | Written (UTC) | System | The Python's digest | The C++ harness's | The page's, in the record | Run on GitHub | Run again: the same digest |
 |---:|---|---|---|---|---|---|---|
+| 3467287551 | 2026-11-30 12:17 | the engine's own ranges | `efabd8d67b7e…` | the same | the same | [46416960511](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46416960511) `dcdd4a94` main | not yet run again |
 | 3305112017 | 2026-11-29 10:59 | the engine's own ranges | `19d6af7deddd…` | the same | the same | [46254784977](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46254784977) `a8938613` main | not yet run again |
 | 3248543571 | 2026-11-28 22:46 | the engine's own ranges | `4cf18d1dad98…` | the same | the same | [46198216531](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46198216531) `5526d3ef` main | not yet run again |
 | 3248543542 | 2026-11-28 22:46 | example: heavy outside demand, a strong swing, little headroom | `8c047d04b821…` | the same | the same | [46198216502](https://github.com/The-Omni-Compass-LLC/The-Omni-Compass-LLC/actions/runs/46198216502) `5526d3ef` main | not yet run again |
